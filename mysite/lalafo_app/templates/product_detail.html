@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.product_name }}</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Roboto, sans-serif;
+            background-color: #f5f6fa;
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            background: #fff;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .product-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 20px;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .product-image {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .no-image {
+            background: #ecf0f1;
+            color: #7f8c8d;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 10px;
+            font-style: italic;
+        }
+
+        .product-info p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        .product-info strong {
+            color: #34495e;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: #3498db;
+            color: #fff;
+        }
+
+        .btn-edit:hover {
+            background: #2980b9;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="product-header">
+        <h1>{{ product.product_name }}</h1>
+        <p class="price">{{ product.product_price }} сом</p>
+    </div>
+
+    {% if product.image %}
+        <div class="product-image">
+            <img src="{{ product.image.url }}" alt="{{ product.product_name }}">
+        </div>
+    {% else %}
+        <div class="no-image">Нет изображения</div>
+    {% endif %}
+
+    <div class="product-info">
+        <p><strong>Контакты:</strong> {{ product.product_number }}</p>
+        <p><strong>Состояние:</strong>
+            {% if product.product_type %}
+                Новый
+            {% else %}
+                Б/у
+            {% endif %}
+        </p>
+        <p><strong>Описание:</strong> {{ product.product_description }}</p>
+        <p><strong>Создано:</strong> {{ product.create_date }}</p>
+    </div>
+
+    <div class="buttons">
+        <a href="{% url 'product_update' product.pk %}" class="btn-edit">Изменить</a>
+        <a href="{% url 'product_delete' product.pk %}" class="btn-delete">Удалить</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все товары</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 40px 0 20px;
+            color: #343a40;
+            font-weight: 600;
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .product-image {
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            background-color: #fff;
+            padding: 20px;
+        }
+
+        .price {
+            color: #198754;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .condition {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .date {
+            font-size: 0.85rem;
+            color: #adb5bd;
+        }
+
+        .no-image {
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 220px;
+            color: #6c757d;
+            font-style: italic;
+        }
+        .add-btn {
+    font-weight: 500;
+    padding: 12px 30px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+    background-color: #157347; /* Более тёмный оттенок Bootstrap-success */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(25, 135, 84, 0.3);
+}
+
+.add-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(25, 135, 84, 0.3);
+}
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Все товары</h1>
+
+    <div class="row g-4">
+        {% for i in products %}
+        <div class="col-md-4 col-sm-6">
+            <div class="card product-card">
+                {% if i.image %}
+                    <img src="{{ i.image.url }}" class="card-img-top product-image" alt="{{ i.product_name }}">
+                {% else %}
+                    <div class="no-image">Нет изображения</div>
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="card-title"><a href="{% url 'product_detail' i.pk %}">{{ i.product_name }}</a></h5>
+                    <p class="price">{{ i.price }} сом</p>
+
+                    {% if i.product_type %}
+                        <p class="condition">Состояние: <strong>Новый</strong></p>
+                    {% else %}
+                        <p class="condition">Состояние: <strong>Б/у</strong></p>
+                    {% endif %}
+
+                    <p class="date">Добавлено: {{ i.create_date|date:"d.m.Y" }}</p>
+
+                    {% if i.description %}
+                        <p class="mt-2 text-muted">{{ i.description|truncatewords:20 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">Пока нет товаров 😔</p>
+        {% endfor %}
+    </div>
+</div>
+<div class="text-center my-5">
+    <a href="{% url 'product_create' %}" class="btn btn-success btn-lg shadow-sm add-btn">
+        + Добавить объявление
+    </a>
+</div>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
